@@ -1,0 +1,78 @@
+# =========================
+# Compiled class file & Build
+# =========================
+*.class
+target/
+bin/
+build/
+out/
+
+# =========================
+# Package Files
+# =========================
+*.jar
+*.war
+*.ear
+*.nar
+*.zip
+*.tar.gz
+*.rar
+
+# =========================
+# Maven / Gradle
+# =========================
+.mvn/
+mvnw
+mvnw.cmd
+.gradle/
+gradle-app.setting
+!gradle-wrapper.jar
+
+# =========================
+# Eclipse / STS / IDE
+# =========================
+.project
+.classpath
+.settings/
+.metadata/
+*.pydevproject
+*.launch
+.tern-project
+.springBeans
+.STS/
+.idea/
+*.iml
+*.ipr
+*.iws
+*.swp
+*~
+
+# =========================
+# Tomcat / Server / Logs
+# =========================
+Servers/
+temp/
+tmp/
+logs/
+*.log
+
+# =========================
+# Sensitive Configs (DB, API Key, Secret)
+# =========================
+# DB 비밀번호나 계정 정보가 들어간 프로퍼티/설정 파일은 제외하고
+# 예시 파일(*.properties.example, *.yml.example)만 커밋하는 것을 권장합니다.
+src/main/resources/db.properties
+src/main/resources/application-secret.properties
+src/main/resources/application-secret.yml
+*.key
+*.pem
+*.p12
+*.jks
+.env
+.env.*
+
+# =========================
+# OS Files
+# =========================
+.DS_Store
+Thumbs.db
