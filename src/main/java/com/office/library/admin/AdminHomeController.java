@@ -9,7 +9,8 @@ public class AdminHomeController {
 	
 	// /admin으로 들어오거나 /admin/으로 들어오는 2가지 경우를 모두 매핑합니다.
 	//@RequestMapping({"/admin", "/admin/"})
-	@RequestMapping({"", "/"})
+	// 클래스에 공통부분을 적어놓아 아래와 같이 적어도 인식합니다.
+	@RequestMapping({"", "/"})                 
 	public String home() {
 		System.out.println("[AdminHomeController] home()");
 		
