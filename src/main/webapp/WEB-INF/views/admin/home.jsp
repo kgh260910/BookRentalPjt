@@ -48,9 +48,21 @@
 		</div>
 	</nav>
 
-	<section></section>
+	<section>
+		<div id="section_wrap">
+			<div class="word">
+				<h3>ADMIN HOME</h3>
+			</div>
+		</div>
+	</section>
 
-	<footer></footer>
+	<footer>
+		<div id="footer_wrap">
+			<div class="office_info">
+				Copyright OFFICE Corp.ALL Rights Reserved.
+			</div>
+		</div>
+	</footer>
 
 
 </body>
