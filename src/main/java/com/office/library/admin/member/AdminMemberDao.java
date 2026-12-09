@@ -10,7 +10,6 @@ public class AdminMemberDao {
 	public boolean isAdminMember(String a_m_id) {
 		System.out.println(CLASS_NAME.concat("isAdminMember()"));
 		
-		
 		return false;
 	}
 
