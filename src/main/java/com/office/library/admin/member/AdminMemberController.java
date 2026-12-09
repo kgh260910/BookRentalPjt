@@ -10,11 +10,16 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @RequestMapping("/admin/member")
 public class AdminMemberController {
 	
-	@Autowired
-	AdminMemberService adminMemberService;
-	
 	final private String CLASS_NAME = "[AdminMemberController] ";
 	
+	// 생성자 주입 방식!!
+	// @Autowired
+	final private AdminMemberService adminMemberService;
+	
+	@Autowired
+	public AdminMemberController(AdminMemberService adminMemberService) {
+		this.adminMemberService = adminMemberService;
+	}
 	/*
 	 * 회원 가입 양식
 	 */
@@ -42,7 +47,7 @@ public class AdminMemberController {
 		String nextPage = "admin/member/create_account_ok";
 		
 		int result = adminMemberService.createAccountConfirm(adminMemberDto);
-		if (result <= 0) 
+		if (result <= AdminMemberService.ADMIN_ACCOUNT_ALREADY_EXIST) 
 			nextPage = "admin/member/create_account_ng";
 		
 		return nextPage;
