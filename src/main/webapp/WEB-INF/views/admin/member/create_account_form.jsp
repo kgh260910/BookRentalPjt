@@ -44,7 +44,7 @@
 					<input type="text" name="a_m_position" placeholder="INPUT ADMIN POSITION!!"> <br>
 					<input type="email" name="a_m_mail" placeholder="INPUT ADMIN MAIL!!"> <br>
 					<input type="text" name="a_m_phone" placeholder="INPUT ADMIN PHONE!!"> <br>
-					<input type="button" value="create account">
+					<input type="button" value="create account" onclick="createAccountForm();">
 					<input type="reset" value="reset">
 					
 				</form>
