@@ -12,7 +12,45 @@
        		id="dataSource" 
        		class="com.zaxxer.hikari.HikariDataSource"
        		destroy-method="close">
-       
+       		
+       		<!-- MySQL 연결 정보 -->
+       		<property 
+	       		name="driverClassName" 
+	       		value="com.mysql.cj.jdbc.Driver"/>
+	       	<property 
+		       	name="jdbcUrl" 
+		       	value="jdbc:mysql://127.0.0.1:3306/db_library"/>
+		    <property 
+			    name="username" 
+			    value="root"/>
+			<property 
+				name="password"
+				value="1234"/>
+			
+			<!-- Connection pool 설정 -->
+     		<!-- maximumPoolSize : 최대 커넥션 개수 -->
+     		<property 
+     			name="maximumPoolSize"
+     			value="20"/>
+   			<!-- minimumIdle : 최소 생성 커넥션 개수 -->
+   			<property 
+     			name="minimumIdle"
+     			value="5"/>
+     			
+     		<!-- Connection 설정 -->
+     		<!-- 30000(ms) = 30초 -->
+     		<property 
+     			name="connectionTimeout"
+     			value="30000"/>
+     		<!-- 사용되지 않는 커넥션 유지 시간  -->
+     		<property 
+	    		name="idleTimeout" 
+	    		value="60000"/>
+	    	<!-- 커넥션의 최대 수명 시간 -->
+	    	<property 
+	    		name="maxLifetime" 
+	    		value="1800000"/>
+     
        </bean>
        
        <!-- JDBCTemplate -->
