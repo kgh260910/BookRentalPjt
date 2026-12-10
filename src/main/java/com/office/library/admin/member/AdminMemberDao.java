@@ -9,7 +9,7 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public class AdminMemberDao {
-	
+
 	final private String CLASS_NAME =  "[AdminMemberDao] ";
 	
 	final private JdbcTemplate jdbcTemplate;
