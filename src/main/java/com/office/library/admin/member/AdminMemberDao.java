@@ -127,14 +127,15 @@ public class AdminMemberDao {
 
 	public AdminMemberDto selectAdminByAMId(String a_m_id) {
 		System.out.println(CLASS_NAME.concat("selectAdminByAMId()"));
-	// AND a_m_approval > 0를 적지 않으면 최고관리자 승인 없이 로그인이 되는 런타임에러가 발생합니다.
+		// 아이디 일치 + 승인 완료(a_m_approval > 0) 조건으로 관리자 조회
+		// 조건을 빼면 미승인 계정도 조회되어 로그인 정책 오류가 날 수 있습니다.
 		String sql = "select * from tbl_admin_member "
 				+ "where a_m_id = ? "
 				+ "AND a_m_approval > 0";
 		
 		List<AdminMemberDto> adminMemberDtos = new ArrayList<AdminMemberDto>();
 		
-		// 1번째 인자 : 쿼리문 , 2번째 인자 : RowMapper클래스(익명함수) , 3번째 인자 : ?
+		// jdbcTemplate.query(sql, RowMapper 익명 구현체, 바인딩할 파라미터)
 		try {
 			adminMemberDtos = jdbcTemplate.query(sql , new RowMapper<AdminMemberDto>() {
 
@@ -167,6 +168,7 @@ public class AdminMemberDao {
 		
 		}
 		
+		// 조회 결과가 있으면 첫번째 회원 반환, 없으면 null 반환
 		return adminMemberDtos.size() > 0 ? adminMemberDtos.get(0) : null;
 	}  
 
