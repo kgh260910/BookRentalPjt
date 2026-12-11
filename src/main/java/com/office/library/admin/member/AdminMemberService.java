@@ -56,4 +56,28 @@ public class AdminMemberService {
 		
 	}
 
+
+	public String loginConfirm(AdminMemberDto adminMemberDto) {
+		System.out.println(CLASS_NAME.concat("loginConfirm()"));
+		
+		AdminMemberDto selectedAdminMemberDto = 
+				adminMemberDao.selectAdminByAMId(adminMemberDto.getA_m_id());
+		
+		if (selectedAdminMemberDto != null
+				&&
+			// passwordEncoder.matches(평문암호 , 암호화된 암호) 를 비교해서 boolean값으로 반환합니다.
+			passwordEncoder.matches(adminMemberDto.getA_m_pw(), selectedAdminMemberDto.getA_m_pw())) {
+			
+				System.out.println(CLASS_NAME.concat("LOGIN SUCCESS!!"));
+				
+				return selectedAdminMemberDto.getA_m_id();
+			
+			} else {
+				System.out.println(CLASS_NAME.concat("LOGIN FAIL!!"));
+				
+				return null;
+			}	
+		
+	}
+
 }
