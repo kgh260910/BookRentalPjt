@@ -32,9 +32,9 @@
 					name="modify_account_form" 
 					method="post">
 					
-					<!-- db에 계정수정을하기 위해 id또는 no를 넘겨줘야하는데 id는 disabled해서 넘겨주지 못하므로 a_m_no를 같이 넘깁니다. -->
+					<!-- a_m_id는 disabled 처리되어 전송되지 않으므로, 식별용 a_m_no를 hidden으로 함께 전송합니다. -->
 					<input type="hidden" name="a_m_no" value="${signInedAdminMemberDto.a_m_no}">
-					                                    <!-- getter를 이용해서 알아서 찾아줍니다. -->  <!-- readonly : 읽기전용 --> <!-- disabled : 화면에 렌더링은 하되 기능은 꺼버립니다. -->
+					<!-- getter를 이용해서 알아서 찾아줍니다. -->  <!-- readonly : 읽기전용 --> <!-- disabled : 화면에 렌더링은 하되 기능은 꺼버립니다. -->
 					<input type="text" name="a_m_id" value="${signInedAdminMemberDto.a_m_id}" readonly disabled placeholder="INPUT ADMIN ID!!"> <br>
 					<input type="password" name="a_m_pw" value="******" placeholder="INPUT ADMIN PW!!"> <br>
 					<input type="password" name="a_m_pw_again" placeholder="INPUT ADMIN PW AGAIN!!"> <br>
