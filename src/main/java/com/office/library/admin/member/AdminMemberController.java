@@ -196,4 +196,13 @@ public class AdminMemberController {
 		return nextPage;
 	}
 	
+	@GetMapping("/findPasswordForm")
+	public String findPasswordForm() {
+		System.out.println(CLASS_NAME.concat("findPasswordForm()"));
+	
+		String nextPage = "admin/member/find_password_form";
+		
+		return nextPage;
+	}
+	
 }
