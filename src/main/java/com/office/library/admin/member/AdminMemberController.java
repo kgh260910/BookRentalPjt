@@ -182,4 +182,18 @@ public class AdminMemberController {
 		return nextPage;
 	}
 	
+	@PostMapping("/modifyAccountConfirm")
+	public String modifyAccountConfirm(AdminMemberDto adminMemberDto) {
+		System.out.println(CLASS_NAME.concat("modifyAccountConfirm()"));
+		
+		String nextPage = "admin/member/modify_account_ok";
+		
+		int result = adminMemberService.modifyAccountConfirm(adminMemberDto);
+		
+		if (result <= 0)
+			nextPage = "admin/member/modify_account_ng";
+			
+		return nextPage;
+	}
+	
 }

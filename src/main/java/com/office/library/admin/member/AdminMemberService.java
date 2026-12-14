@@ -116,4 +116,11 @@ public class AdminMemberService {
 		return selectedAdminMemberDto;
 	}
 
+
+	public int modifyAccountConfirm(AdminMemberDto adminMemberDto) {
+		System.out.println(CLASS_NAME.concat("modifyAccountConfirm()"));
+			
+		return adminMemberDao.updateMemberByAMNo(adminMemberDto);
+	}
+
 }
