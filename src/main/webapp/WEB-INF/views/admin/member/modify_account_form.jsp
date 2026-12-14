@@ -32,8 +32,8 @@
 					name="modify_account_form" 
 					method="post">
 					
-					                                    <!-- getter를 이용해서 알아서 찾아줍니다. -->
-					<input type="text" name="a_m_id" value="${signInedAdminMemberDto.a_m_id}" placeholder="INPUT ADMIN ID!!"> <br>
+					                                    <!-- getter를 이용해서 알아서 찾아줍니다. -->  <!-- readonly : 읽기전용 --> <!-- disabled : 화면에 렌더링은 하되 기능은 꺼버립니다. -->
+					<input type="text" name="a_m_id" value="${signInedAdminMemberDto.a_m_id}" readonly disabled placeholder="INPUT ADMIN ID!!"> <br>
 					<input type="password" name="a_m_pw" value="******" placeholder="INPUT ADMIN PW!!"> <br>
 					<input type="password" name="a_m_pw_again" placeholder="INPUT ADMIN PW AGAIN!!"> <br>
 					<input type="text" name="a_m_name" value="${signInedAdminMemberDto.a_m_name}" placeholder="INPUT ADMIN NAME!!"> <br>

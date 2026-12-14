@@ -2,15 +2,12 @@
     pageEncoding="UTF-8"%>
 <script>
 
-	function createAccountForm() {
-		console.log('createAccountForm()');
+	function modifyAccountForm() {
+		console.log('modifyAccountForm()');
 		
-		let form = document.create_account_form;
-		if (form.a_m_id.value === '') {
-			alert('INPUT ADMIN ID!!');
-			form.a_m_id.focus();
+		let form = document.modify_account_form;
 			
-		} else if (form.a_m_pw.value === '') {
+		if (form.a_m_pw.value === '') {
 			alert('INPUT ADMIN PW!!');
 			form.a_m_pw.focus();
 			
