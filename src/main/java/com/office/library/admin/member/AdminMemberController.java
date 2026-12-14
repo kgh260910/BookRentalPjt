@@ -63,7 +63,7 @@ public class AdminMemberController {
 	/*
 	 * 로그인 양식
 	 */
-	@GetMapping("/loginform")
+	@GetMapping("/loginForm")
 	public String loginForm() {
 		System.out.println(CLASS_NAME.concat("loginForm()"));
 		
@@ -201,6 +201,24 @@ public class AdminMemberController {
 		System.out.println(CLASS_NAME.concat("findPasswordForm()"));
 	
 		String nextPage = "admin/member/find_password_form";
+		
+		return nextPage;
+	}
+	
+	/*
+	 * 비밀번호 찾기 확인
+	 */
+	@PostMapping("/findPasswordConfirm")
+	public String findPasswordConfirm(AdminMemberDto adminMemberDto) {
+		System.out.println(CLASS_NAME.concat("findPasswordConfirm()"));
+		
+		String nextPage = "/admin/member/find_password_ok";
+		
+		int result = adminMemberService.findPasswordConfirm(adminMemberDto);
+		
+		if (result <= 0) {
+			nextPage = "/admin/member/find_password_ng";
+		}
 		
 		return nextPage;
 	}

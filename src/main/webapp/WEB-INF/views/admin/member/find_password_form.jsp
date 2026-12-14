@@ -40,6 +40,12 @@
 					<input type="reset" value="reset">
 	 			</form>
 			</div>
+			
+			<div class="others">
+				<a href="<c:url value='/admin/member/createAccountForm'/>">create account</a>
+				<a href="<c:url value='/admin/member/loginForm'/>">login</a>
+			</div>
+			
 		</div>
 	</section>
 
