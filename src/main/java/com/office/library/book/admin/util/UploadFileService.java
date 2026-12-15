@@ -34,16 +34,24 @@ public class UploadFileService {
 			saveFile.mkdirs();
 		}
 		
+		// 드라이버와 마찬가지로 외부 자원을 예외처리해 줍니다.
 		try {
 			file.transferTo(saveFile);
+			result = true;
 			
 		} catch (Exception e) {
 			e.printStackTrace();
 		
 		}
 		
+		if (result) {
+			System.out.println(CLASS_NAME.concat("FILE UPLOAD SUCCESS!!"));
+			return uniqueName + fileExtension;
 		
-		return "";
+		} else {
+			System.out.println(CLASS_NAME.concat("FILE UPLOAD FAIL!!"));
+			return null;
+		}
 	
 	}
 

@@ -19,6 +19,15 @@ public class AdminMemberController {
 	
 	final private String CLASS_NAME = "[AdminMemberController] ";
 	
+	// 인터페이스를 사용한 버전입니다.
+	final private IAdminMemberService adminMemberService;
+	
+	@Autowired
+	public AdminMemberController(IAdminMemberService iAdminMemberService) {
+		this.adminMemberService = iAdminMemberService;
+	}
+	
+	/*
 	// 생성자 주입 방식!!
 	// @Autowired
 	final private AdminMemberService adminMemberService;
@@ -27,6 +36,8 @@ public class AdminMemberController {
 	public AdminMemberController(AdminMemberService adminMemberService) {
 		this.adminMemberService = adminMemberService;
 	}
+	*/
+	
 	/*
 	 * 회원 가입 양식
 	 */
