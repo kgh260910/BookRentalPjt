@@ -161,10 +161,8 @@ public class AdminMemberService {
 			if (result > 0) {
 				// 4. 사용자한테 새 비밀번호 메일 발송
 				// 주소와 암호화 되기 전 비밀번호
-				sendNewPasswordByMail(authenticatedMemberDto.getA_m_mail(), newPassword);
+				sendNewPasswordByMail(authenticatedMemberDto.getA_m_mail(), newPassword);			
 				
-				
-				return 0;
 			}
 			
 		} return 0;
@@ -216,6 +214,7 @@ public class AdminMemberService {
 	         @Override
 	         public void prepare(MimeMessage mimeMessage) throws Exception {
 	            final MimeMessageHelper mimeMessageHelper = new MimeMessageHelper(mimeMessage, true, "UTF-8");
+	            // 학습도중에 임시로 만든 유저정보라서 toMailAddr로 보내면 받을 수 없어 실제메일로 보내도록 한 것입니다.
 //	            mimeMessageHelper.setTo(toMailAddr);
 	            mimeMessageHelper.setTo("kghedu001@gmail.com");
 	            mimeMessageHelper.setSubject("[한국 도서관] 새 비밀번호 안내입니다.");
