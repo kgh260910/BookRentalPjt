@@ -163,10 +163,12 @@ public class AdminMemberService {
 				// 주소와 암호화 되기 전 비밀번호
 				sendNewPasswordByMail(authenticatedMemberDto.getA_m_mail(), newPassword);			
 				
+				return result;
 			}
 			
-		} return 0;
+		} 
 		
+		return result;
 	}
 
 	// 비밀번호 생성기
