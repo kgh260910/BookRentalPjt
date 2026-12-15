@@ -28,9 +28,10 @@
 			
 			<div class="register_book_form">
 				<form 
-					action="<c:url value='/admin/member/registerBookConfirm'/>" 
+					action="<c:url value='/book/admin/registerBookConfirm'/>" 
 					name="register_book_form" 
-					method="post">
+					method="post"
+					enctype="multipart/form-data">
 					
 					<input type="text" name="b_name" placeholder="Input book name"><br>
 					<input type="text" name="b_author" placeholder="Input book author"><br>
