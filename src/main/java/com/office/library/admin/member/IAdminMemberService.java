@@ -1,13 +1,7 @@
 package com.office.library.admin.member;
 
-import java.security.SecureRandom;
-import java.util.Date;
 import java.util.List;
 
-import javax.mail.internet.MimeMessage;
-
-import org.springframework.mail.javamail.MimeMessageHelper;
-import org.springframework.mail.javamail.MimeMessagePreparator;
 
 public interface IAdminMemberService {
 	
