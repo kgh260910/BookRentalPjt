@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
@@ -88,6 +89,7 @@ public class BookDao {
 		return result;
 	}
 
+	/*
 	public List<BookDto> selectBooksByBName(String b_name) {
 		System.out.println(CLASS_NAME.concat("selectBooksByBName()"));
 		
@@ -105,7 +107,6 @@ public class BookDao {
 					
 					BookDto bookDto = new BookDto();
 					
-					/*
 					bookDto.setB_no(rs.getInt("b_no"));	
 	                bookDto.setB_thumbnail(rs.getString("b_thumbnail"));
 	                bookDto.setB_name(rs.getString("b_name"));
@@ -117,7 +118,7 @@ public class BookDao {
 	                bookDto.setB_rental_able(rs.getInt("b_rental_able"));
 	                bookDto.setB_reg_date(rs.getString("b_reg_date"));
 	                bookDto.setB_mod_date(rs.getString("b_mod_date"));
-					*/
+					
 					return bookDto;
 				}
 				
@@ -127,7 +128,27 @@ public class BookDao {
 			e.printStackTrace();
 		}
 		
-		return null;
+		return bookDtos.size() > 0 ? bookDtos : null;
+	}
+	*/
+	public List<BookDto> selectBooksByBName(String b_name) {
+		System.out.println(CLASS_NAME.concat("selectBooksByBName()"));
+		
+		String sql = "select * from tbl_book "
+					+ "where b_name like ? "
+					+ "order by b_no DESC";
+		
+		List<BookDto> bookDtos = new ArrayList<BookDto>();
+		try {
+			// BookDto의 모든 멤버필드를 가져올 때만 사용합니다. (부분사용X)
+			RowMapper<BookDto> rowMapper = BeanPropertyRowMapper.newInstance(BookDto.class);
+			bookDtos = jdbcTemplate.query(sql, rowMapper, "%" + b_name + "%");
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		
+		return bookDtos.size() > 0 ? bookDtos : null;
 	}
 
 }
