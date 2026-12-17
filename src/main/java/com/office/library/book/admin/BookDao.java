@@ -172,4 +172,54 @@ public class BookDao {
 		return bookDtos.size() > 0 ? bookDtos.get(0) : null;
 	}
 
+	public int updateBook(BookDto bookDto) {
+		System.out.println(CLASS_NAME.concat("updateBook()"));
+		
+		List<String> args = new ArrayList<String>();
+		
+		String sql = "update tbl_book set ";
+		if (bookDto.getB_thumbnail() != null) {
+			sql += "b_thumbnail = ?, ";
+			args.add(bookDto.getB_thumbnail());
+			
+		}
+		
+		sql += "b_name = ?, ";
+		args.add(bookDto.getB_name());
+		
+		sql += "b_author = ?, ";
+		args.add(bookDto.getB_author());
+		
+		sql += "b_publisher = ?, ";
+		args.add(bookDto.getB_publisher());
+		
+		sql += "b_publish_year = ?, ";
+		args.add(bookDto.getB_publish_year());
+		
+		sql += "b_isbn = ?, ";
+		args.add(bookDto.getB_isbn());
+		
+		sql += "b_call_number = ?, ";
+		args.add(bookDto.getB_call_number());
+		
+		sql += "b_rental_able = ? ";  // 맨뒤 공백 필수!!!
+		// b_rental_able은 int타입이므로 String.valueOf를 사용해 문자열로 변환합니다.
+		args.add(String.valueOf(bookDto.getB_rental_able()));
+		// = args.add(Integer.toString(bookDto.getB_rental_able()));
+		
+		sql += "where b_no = ?";
+		args.add(Integer.toString(bookDto.getB_no()));
+		
+		int result = -1;
+		try {
+			
+			result = jdbcTemplate.update(sql, args.toArray());
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		
+		return result;
+	}
+
 }

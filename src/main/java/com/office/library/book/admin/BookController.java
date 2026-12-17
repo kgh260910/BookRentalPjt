@@ -127,8 +127,38 @@ public class BookController {
 		return nextPage;
 	}
 	
+	/*
+	 * 도서 수정 확인
+	 */
+	@PostMapping("/modifyBookConfirm")
+	public String modifyBookConfirm(
+			BookDto bookDto,
+			@RequestParam("file") MultipartFile file) {
+		System.out.println(CLASS_NAME.concat("modifyBookConfirm()"));
+		
+		String nextPage = "admin/book/modify_book_ok";
+		
+		// save file  // 파일을 첨부했을 때
+		if (!file.getOriginalFilename().equals("")) {
+			String savedFileName = uploadFileService.upload(file);
+			
+			if (savedFileName != null) {
+				bookDto.setB_thumbnail(savedFileName);
+			}
+		}
+		
+		// to Service
+		int result = bookService.modifyBookConfirm(bookDto);
+		
+		if (result <= BookService.BOOK_MODIFY_FAIL) {
+			nextPage = "admin/book/modify_book_ng";
+		}
+		
+		return nextPage;
+	}
 	
-	@PostMapping("/deleteBookConfirm")
+	
+	@GetMapping("/deleteBookConfirm")
 	public String deleteBookConfirm() {
 		System.out.println(CLASS_NAME.concat("deleteBookConfirm()"));
 		

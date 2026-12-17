@@ -33,6 +33,8 @@
 					method="post"
 					enctype="multipart/form-data">
 					
+					<input type="hidden" name="b_no" value="${bookDto.b_no}">
+					
 					<input type="text" name="b_name" value="${bookDto.b_name}" placeholder="Input book name"><br>
 					<input type="text" name="b_author" value="${bookDto.b_author}" placeholder="Input book author"><br>
 					<input type="text" name="b_publisher" value="${bookDto.b_publisher}" placeholder="Input book publisher"><br>
