@@ -170,10 +170,17 @@ public class AdminMemberController {
 	}
 	
 	@GetMapping("/setAdminApproval")
-	public String setAdminApproval(@RequestParam("a_m_no") int a_m_no) {
+	public String setAdminApproval(@RequestParam("a_m_no") int a_m_no, 
+			HttpSession session) {
 		System.out.println(CLASS_NAME.concat("setAdminApproval()"));
 		
 		String nextPage = "redirect:/admin/member/listupAdmin";
+		
+		Object object = session.getAttribute("signInedAdminMemberID");
+		if (object == null) {
+			nextPage = "redirect:/admin/member/loginForm";
+			return nextPage;
+		}
 		
 		adminMemberService.setAdminApproval(a_m_no);
 		
