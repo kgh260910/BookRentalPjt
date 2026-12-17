@@ -169,12 +169,26 @@ public class BookController {
 		return nextPage;
 	}
 	
+	/*
+	 * 도서 삭제 확인
+	 */
 	
 	@GetMapping("/deleteBookConfirm")
-	public String deleteBookConfirm() {
+	public String deleteBookConfirm(
+			HttpSession session, 
+//			@RequestParam("b_no") int b_no) "b_no"와 b_no가 똑같으면 앞쪽 "b_no"를 생략 가능합니다.
+			@RequestParam int b_no){
 		System.out.println(CLASS_NAME.concat("deleteBookConfirm()"));
 		
-		String nextPage = "";
+		System.out.println("b_no: " + b_no);
+		
+		String nextPage = "admin/book/delete_book_ok";
+		
+		Object object = session.getAttribute("signInedAdminMemberID");
+		// 로그인된 유저가 없다면 로그인페이지로 보냅니다.
+		if (object == null) {
+			return "redirect:/admin/member/loginForm";
+		}
 		
 		return nextPage;
 	}
