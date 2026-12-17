@@ -146,20 +146,27 @@ public class AdminMemberController {
 	 */
 	@GetMapping("/listupAdmin")  
 	// 서버에서 클라이언트에게 데이터를 전달할때 model을 사용합니다.
-	public ModelAndView listupAdmin() {
+	public ModelAndView listupAdmin(HttpSession session) {
 		System.out.println(CLASS_NAME.concat("listupAdmin()"));
 		
 		String nextPage = "admin/member/listup_admins";
 		
+		ModelAndView modelAndView = new ModelAndView();
+		
+		Object object = session.getAttribute("signInedAdminMemberID");
+		// 로그인된 유저가 없다면 로그인페이지로 보냅니다.
+		if (object == null) {
+			modelAndView.setViewName("redirect:/admin/member/loginForm");
+			return modelAndView;
+			
+		} 
+		
 		List<AdminMemberDto> adminMemberDtos = adminMemberService.listupAdmin();
 		
-		ModelAndView modelAndView = new ModelAndView();
 		modelAndView.setViewName(nextPage);
 		modelAndView.addObject("adminMemberDtos", adminMemberDtos);
-		
-		//model.addAttribute("adminMemberDtos", adminMemberDtos);
-		
 		return modelAndView;
+
 	}
 	
 	@GetMapping("/setAdminApproval")
@@ -183,6 +190,11 @@ public class AdminMemberController {
 		String nextPage = "admin/member/modify_account_form";
 		
 		Object object = session.getAttribute("signInedAdminMemberID");
+		
+		// 로그인된 유저가 없다면 로그인페이지로 보냅니다.
+		if (object == null) {
+			return "redirect:/admin/member/loginForm";
+		}
 		
 		// Object를 String으로 형변환해서 넘겨줍니다.
 		AdminMemberDto signInedAdminMemberDto = 

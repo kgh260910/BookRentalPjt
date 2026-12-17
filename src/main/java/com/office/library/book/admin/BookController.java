@@ -2,6 +2,8 @@ package com.office.library.book.admin;
 
 import java.util.List;
 
+import javax.servlet.http.HttpSession;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -12,6 +14,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.ModelAndView;
 
+import com.mysql.cj.Session;
 import com.office.library.book.BookDto;
 import com.office.library.book.admin.util.UploadFileService;
 
@@ -115,10 +118,19 @@ public class BookController {
 	 * 도서 수정 양식
 	 */
 	@GetMapping("/modifyBookForm")
-	public String modifyBookForm(@RequestParam("b_no") int b_no, Model model) {
+	public String modifyBookForm(
+			@RequestParam("b_no") int b_no, 
+			Model model,
+			HttpSession session) {
 		System.out.println(CLASS_NAME.concat("modifyBookForm()"));
 		
 		String nextPage = "/admin/book/modify_book_form";
+		
+		Object object = session.getAttribute("signInedAdminMemberID");
+		// 로그인된 유저가 없다면 로그인페이지로 보냅니다.
+		if (object == null) {
+			return "redirect:/admin/member/loginForm";
+		}
 		
 		BookDto bookDto = bookService.modifyBookForm(b_no);
 		
