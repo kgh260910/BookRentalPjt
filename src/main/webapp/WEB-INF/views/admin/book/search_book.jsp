@@ -42,13 +42,24 @@
 					<tbody>
 						<c:forEach var="item" items="${bookDtos}">
 							<tr>
-								<td>${item.b_name}</td>
+								<td>
+								<c:url value='/book/admin/bookDetail' var='detail_url'>
+									<c:param name="b_no" value='${item.b_no}'/>
+								</c:url>
+								<a href="${detail_url}">${item.b_name}</a>
+								</td>
 								<td>${item.b_author}</td>
 								<td>${item.b_publisher}</td>
 								<td>${item.b_publish_year}</td>
 								<td>${item.b_isbn}</td>
 								<td>${item.b_call_number}</td>
-								<td>${item.b_rental_able}</td>
+								<td>
+								<c:choose>
+									<c:when test="${item.b_rental_able eq '0'}">대출중</c:when>
+									<c:when test="${item.b_rental_able eq '1'}">대출가능</c:when>
+									<c:otherwise>대출불가</c:otherwise>
+								</c:choose>
+								</td>
 							</tr>
 						</c:forEach>
 					</tbody>

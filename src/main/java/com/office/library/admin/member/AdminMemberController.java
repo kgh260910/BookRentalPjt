@@ -223,12 +223,12 @@ public class AdminMemberController {
 	public String findPasswordConfirm(AdminMemberDto adminMemberDto) {
 		System.out.println(CLASS_NAME.concat("findPasswordConfirm()"));
 		
-		String nextPage = "/admin/member/find_password_ok";
+		String nextPage = "admin/member/find_password_ok";
 		
 		int result = adminMemberService.findPasswordConfirm(adminMemberDto);
 		
 		if (result <= 0) {
-			nextPage = "/admin/member/find_password_ng";
+			nextPage = "admin/member/find_password_ng";
 		}
 		
 		return nextPage;
