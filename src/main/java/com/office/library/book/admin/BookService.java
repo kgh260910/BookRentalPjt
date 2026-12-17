@@ -62,4 +62,10 @@ public class BookService {
 		return bookDao.selectBookByBNo(b_no);
 	}
 
+	public BookDto modifyBookForm(int b_no) {
+		System.out.println(CLASS_NAME.concat("modifyBookForm()"));
+		
+		return bookDao.selectBookByBNo(b_no);
+	}
+
 }

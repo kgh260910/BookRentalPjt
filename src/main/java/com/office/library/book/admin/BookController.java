@@ -111,5 +111,29 @@ public class BookController {
 		return modelAndView;
 	}
 	
+	/*
+	 * 도서 수정 양식
+	 */
+	@GetMapping("/modifyBookForm")
+	public String modifyBookForm(@RequestParam("b_no") int b_no, Model model) {
+		System.out.println(CLASS_NAME.concat("modifyBookForm()"));
+		
+		String nextPage = "/admin/book/modify_book_form";
+		
+		BookDto bookDto = bookService.modifyBookForm(b_no);
+		
+		model.addAttribute("bookDto", bookDto);
+		
+		return nextPage;
+	}
 	
+	
+	@PostMapping("/deleteBookConfirm")
+	public String deleteBookConfirm() {
+		System.out.println(CLASS_NAME.concat("deleteBookConfirm()"));
+		
+		String nextPage = "";
+		
+		return nextPage;
+	}
 }
