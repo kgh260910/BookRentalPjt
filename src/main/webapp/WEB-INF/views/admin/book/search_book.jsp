@@ -11,8 +11,6 @@
 
 <link href="<c:url value='/resources/css/admin/search_book.css' />" rel="stylesheet" type="text/css">  
 
-<jsp:include page="../include/register_book_form_js.jsp"/>
-
 </head>
 <body>
 
