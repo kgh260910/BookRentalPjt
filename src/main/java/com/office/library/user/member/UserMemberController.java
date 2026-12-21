@@ -10,10 +10,10 @@ public class UserMemberController {
 	
 	final private String CLASS_NAME = "[UserMemberController] ";
 
-	final private UserMemberServiceImpl userMemberService;
+	final private UserMemberService userMemberService;
 	
 	// 생성자 주입
-	public UserMemberController(UserMemberServiceImpl userMemberService) {
+	public UserMemberController(UserMemberService userMemberService) {
 		this.userMemberService = userMemberService;
 	
 	}
