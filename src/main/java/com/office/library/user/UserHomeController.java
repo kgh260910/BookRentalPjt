@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @RequestMapping("/user")
 public class UserHomeController {
 
-	@RequestMapping({"", "/"))
+	@RequestMapping({"", "/"})
 	public String home() {
 		System.out.println("[UserHomeController] home()");
 		
@@ -17,4 +17,3 @@ public class UserHomeController {
 	}
 }
 	
-}
