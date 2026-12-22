@@ -54,6 +54,12 @@
 				</form>
 				
 			</div>
+			
+			<div class="login">
+			
+				<a href="<c:url value='/user/member/loginForm' />">login</a>
+			
+			</div>
 		
 		</div>
 		

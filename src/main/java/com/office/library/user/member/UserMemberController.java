@@ -37,10 +37,16 @@ public class UserMemberController {
 	 * 회원 가입 확인
 	 */
 	@PostMapping("/createAccountConfirm")
-	public String createAccountConfirm() {
+	                                   // setter 덕에 input의 데이터들이 들어온다.
+	public String createAccountConfirm(UserMemberDto userMemberDto) {
 		System.out.println(CLASS_NAME.concat("createAccountConfirm()"));
 		
-		String nextPage = "";
+		String nextPage = "user/member/create_account_ok";
+		
+		int result = userMemberService.createAccountConfirm(userMemberDto);
+		if (result <= UserMemberServiceImpl.USER_ACCOUNT_ALREADY_EXIST) 
+			nextPage = "user/member/create_account_ng";
+		
 		
 		return nextPage;
 		
