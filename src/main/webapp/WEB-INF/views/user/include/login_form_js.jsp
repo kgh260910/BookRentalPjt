@@ -5,7 +5,7 @@
 	const loginForm = () => {
 		console.log('loginForm()');
 		
-		let form = document.login_Form;
+		let form = document.login_form;
 		if (form.u_m_id.value === '') {
 			alert('Input member ID!!');
 			form.u_m_id.focus();
