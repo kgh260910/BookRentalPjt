@@ -13,8 +13,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.ModelAndView;
 
+import lombok.RequiredArgsConstructor;
+
 @Controller
 @RequestMapping("/admin/member")
+@RequiredArgsConstructor          // 생성자 주입을 lombok이 자동으로 해줍니다.
 public class AdminMemberController {
 	
 	final private String CLASS_NAME = "[AdminMemberController] ";
@@ -22,10 +25,12 @@ public class AdminMemberController {
 	// 인터페이스를 사용한 버전입니다.
 	final private IAdminMemberService adminMemberService;
 	
+	/*
 	@Autowired
 	public AdminMemberController(IAdminMemberService iAdminMemberService) {
 		this.adminMemberService = iAdminMemberService;
 	}
+	*/
 	
 	/*
 	// 생성자 주입 방식!!
