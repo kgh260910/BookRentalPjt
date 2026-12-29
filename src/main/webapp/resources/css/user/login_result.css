@@ -13,13 +13,13 @@ section {
 	text-align: center;
 }
 
-#section_wrap div.login {
+#section_wrap div.others {
 	width: 1024px;
 	margin: 50px auto;
 	text-align: center;
 }
 
-#section_wrap div.login a {
+#section_wrap div.others a {
 	display: inline-block;
 	width: 200px;
 	padding: 10px 0;
