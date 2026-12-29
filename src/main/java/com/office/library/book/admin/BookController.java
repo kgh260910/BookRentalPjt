@@ -18,7 +18,8 @@ import com.mysql.cj.Session;
 import com.office.library.book.BookDto;
 import com.office.library.book.admin.util.UploadFileService;
 
-@Controller("admin.BookController")
+//@Controller("admin.BookController")
+@Controller
 @RequestMapping("/book/admin")
 public class BookController {
 	

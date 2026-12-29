@@ -7,7 +7,8 @@ import org.springframework.stereotype.Service;
 
 import com.office.library.book.BookDto;
 
-@Service("admin.BookService")
+//@Service("admin.BookService")
+@Service
 public class BookService {
 	
 	final private String CLASS_NAME = "[BookService] ";

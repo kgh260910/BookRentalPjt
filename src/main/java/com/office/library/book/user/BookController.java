@@ -8,7 +8,8 @@ import com.office.library.book.BookDto;
 
 import lombok.RequiredArgsConstructor;
 
-@Controller("user.BookController")
+//@Controller("user.BookController")
+@Controller
 @RequestMapping("/book/user")
 @RequiredArgsConstructor
 public class BookController {

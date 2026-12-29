@@ -4,7 +4,8 @@ import org.springframework.stereotype.Service;
 
 import lombok.RequiredArgsConstructor;
 
-@Service("user.BookService")
+//@Service("user.BookService")
+@Service
 @RequiredArgsConstructor
 public class BookService {
 	
