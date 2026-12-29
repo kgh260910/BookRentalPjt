@@ -52,4 +52,14 @@ public class UserMemberServiceImpl implements UserMemberService {
 
 	}
 
+	@Override
+	public UserMemberDto loginConfirm(UserMemberDto userMemberDto) {
+		System.out.println(CLASS_NAME.concat("loginConfirm()"));
+		
+		UserMemberDto selectedUserMemberDto = 
+				userMemberDao.selectUserByUMId(userMemberDto.getU_m_id());
+		
+		return selectedUserMemberDto;
+	}
+
 }
