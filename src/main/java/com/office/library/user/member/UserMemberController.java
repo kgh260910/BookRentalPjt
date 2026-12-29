@@ -84,7 +84,7 @@ public class UserMemberController {
 			nextPage = "user/member/login_ng";
 		
 		} else {
-			session.setAttribute("signInedAdminMemberID", selectedUserMemberId);
+			session.setAttribute("signInedUserMemberID", selectedUserMemberId);
 			session.setMaxInactiveInterval(60 * 20); 
 			
 		}
