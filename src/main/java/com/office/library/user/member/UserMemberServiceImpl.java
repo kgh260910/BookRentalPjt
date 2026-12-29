@@ -53,13 +53,31 @@ public class UserMemberServiceImpl implements UserMemberService {
 	}
 
 	@Override
-	public UserMemberDto loginConfirm(UserMemberDto userMemberDto) {
+	public String loginConfirm(UserMemberDto userMemberDto) {
 		System.out.println(CLASS_NAME.concat("loginConfirm()"));
 		
 		UserMemberDto selectedUserMemberDto = 
 				userMemberDao.selectUserByUMId(userMemberDto.getU_m_id());
 		
-		return selectedUserMemberDto;
+		if (selectedUserMemberDto != null) {
+			
+			if(!passwordEncoder.matches(userMemberDto.getU_m_pw(), selectedUserMemberDto.getU_m_pw())) {
+				System.out.println(CLASS_NAME.concat("SIGN IN FAIL!!"));
+				
+				return null;
+				
+			} else {
+				System.out.println(CLASS_NAME.concat("SIGN IN SUCCESS!!"));
+			
+				return selectedUserMemberDto.getU_m_id();
+			}
+		
+		} else {
+			System.out.println(CLASS_NAME.concat("SIGN IN FAIL!!"));
+		
+			return null;
+		}
+		
 	}
 
 }
