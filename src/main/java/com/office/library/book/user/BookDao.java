@@ -5,7 +5,7 @@ import org.springframework.stereotype.Repository;
 
 import lombok.RequiredArgsConstructor;
 
-@Repository
+@Repository("user.BookDao")
 @RequiredArgsConstructor
 public class BookDao {
 	
