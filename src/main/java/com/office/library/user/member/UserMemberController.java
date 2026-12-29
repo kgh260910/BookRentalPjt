@@ -67,6 +67,21 @@ public class UserMemberController {
 	/*
 	 * 로그인 확인
 	 */
+	@PostMapping("/loginConfirm")
+	public String loginConfirm(UserMemberDto userMemberDto) {
+		System.out.println(CLASS_NAME.concat("loginConfirm()"));
+		
+		String nextPage = "user/member/login_ok";
+		
+		UserMemberDto selectedUserMemberDto = 
+				userMemberService.loginConfirm(userMemberDto);
+		
+		if (selectedUserMemberDto == null) {
+			nextPage = "user/member/login_ng";
+		}
+		
+		return nextPage;
+	}
 	
 	/*
 	 * 계정 수정 양식
