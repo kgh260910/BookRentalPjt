@@ -1,5 +1,7 @@
 package com.office.library.user.member;
 
+import javax.servlet.http.HttpSession;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -68,16 +70,23 @@ public class UserMemberController {
 	 * 로그인 확인
 	 */
 	@PostMapping("/loginConfirm")
-	public String loginConfirm(UserMemberDto userMemberDto) {
+	public String loginConfirm(
+			UserMemberDto userMemberDto, 
+			HttpSession session) {
 		System.out.println(CLASS_NAME.concat("loginConfirm()"));
 		
 		String nextPage = "user/member/login_ok";
 		
-		UserMemberDto selectedUserMemberDto = 
+		String selectedUserMemberId = 
 				userMemberService.loginConfirm(userMemberDto);
 		
-		if (selectedUserMemberDto == null) {
+		if (selectedUserMemberId == null) {
 			nextPage = "user/member/login_ng";
+		
+		} else {
+			session.setAttribute("signInedAdminMemberID", selectedUserMemberId);
+			session.setMaxInactiveInterval(60 * 20); 
+			
 		}
 		
 		return nextPage;
