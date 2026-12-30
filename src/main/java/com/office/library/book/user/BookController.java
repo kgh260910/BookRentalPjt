@@ -51,10 +51,14 @@ public class BookController {
 	 * 도서 상세
 	 */
 	@GetMapping("/bookDetail")
-	public String bookDetail(@RequestParam("b_no") int b_no) {
+	public String bookDetail(@RequestParam("b_no") int b_no, Model model) {
 		System.out.println(CLASS_NAME.concat("bookDetail()"));
 		
 		String nextPage = "user/book/book_detail";
+		
+		BookDto bookDto = bookService.bookDetail(b_no);
+		
+		model.addAttribute("bookDto", bookDto);
 		
 		return nextPage;
 		
