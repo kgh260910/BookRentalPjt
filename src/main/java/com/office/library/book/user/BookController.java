@@ -88,7 +88,7 @@ public class BookController {
 		int result = bookService.rentalBookConfirm(b_no, u_m_no);
 		
 		if (result <= 0)
-			nextPage = "";
+			nextPage = "user/book/rental_book_ng";
 		
 		return nextPage;
 		
