@@ -2,6 +2,8 @@ package com.office.library.book.user;
 
 import java.util.List;
 
+import javax.servlet.http.HttpSession;
+
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -9,6 +11,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import com.office.library.book.BookDto;
+import com.office.library.user.member.UserMemberService;
 
 import lombok.RequiredArgsConstructor;
 
@@ -21,6 +24,7 @@ public class BookController {
 	final private String CLASS_NAME = "[BookController] ";
 	
 	final private BookService bookService;
+	final private UserMemberService userMemberService;
 	
 	// @Autowired
 	/*
@@ -59,6 +63,32 @@ public class BookController {
 		BookDto bookDto = bookService.bookDetail(b_no);
 		
 		model.addAttribute("bookDto", bookDto);
+		
+		return nextPage;
+		
+	}
+	
+	/*
+	 * 도서 대출 확인
+	 */
+	@GetMapping("/rentalBookConfirm")
+	public String rentalBookConfirm(
+			@RequestParam int b_no,
+			HttpSession session) {
+		System.out.println(CLASS_NAME.concat("rentalBookConfirm()"));
+		
+		String nextPage = "user/book/rental_book_ok";
+		
+		Object object = session.getAttribute("signInedUserMemberID");
+		if (object == null) {
+			return "redirect:/user/member/loginForm";
+		}
+		
+		int u_m_no = userMemberService.getUserMemberNo(String.valueOf(object));
+		int result = bookService.rentalBookConfirm(b_no, u_m_no);
+		
+		if (result <= 0)
+			nextPage = "";
 		
 		return nextPage;
 		

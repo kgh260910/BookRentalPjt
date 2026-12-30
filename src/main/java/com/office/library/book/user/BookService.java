@@ -29,4 +29,16 @@ public class BookService {
 		return bookDao.selectBookByBNo(b_no);
 	}
 
+	public int rentalBookConfirm(int b_no, int u_m_no) {
+		System.out.println(CLASS_NAME.concat("rentalBookConfirm()"));
+		
+		// 1. tbl_rental_book 에 기록 남기기 => insert
+		int result = bookDao.insertRentalBook(b_no, u_m_no);
+		
+		
+		// 2. tbl_book 의 b_rental_able 값을 0으로 변경하기 => update
+		
+		return 0;
+	}
+
 }
