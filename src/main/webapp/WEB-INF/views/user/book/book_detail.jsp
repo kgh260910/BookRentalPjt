@@ -79,6 +79,24 @@
 				</ul>
 			</div>
 			
+			<div class="buttons">
+				
+				<c:choose>
+					<c:when test="${bookDto.b_rental_able eq '0'}">
+						<a href="#none">대출중</a>
+					</c:when>
+				</c:choose>
+				<c:choose>
+					<c:when test="${bookDto.b_rental_able eq '1'}">
+						<c:url value="/book/user/rentalBookConfirm" var='rental_url'>
+							<c:param name='b_no' value='${bookDto.b_no}' />
+						</c:url>
+						<a class="rental_book_button" href="${rental_url}">도서대출</a>
+					</c:when>
+				</c:choose>		
+				
+			</div>
+			
 		</div>
 	</section>
 
