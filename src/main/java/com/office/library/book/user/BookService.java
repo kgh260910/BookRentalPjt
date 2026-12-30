@@ -13,11 +13,14 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class BookService {
 	
+	final private String CLASS_NAME = "[BookService] ";
+	
 	final private BookDao bookDao;
 
 	public List<BookDto> searchBookConfirm(BookDto bookDto) {
-		// TODO Auto-generated method stub
-		return null;
+		System.out.println(CLASS_NAME.concat("searchBookConfirm()"));
+		
+		return bookDao.selectBookBySearch(bookDto.getB_name());
 	}
 
 }
