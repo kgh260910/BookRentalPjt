@@ -87,7 +87,7 @@ public class UserMemberServiceImpl implements UserMemberService {
 		UserMemberDto selectedUserMemberDto = 
 				userMemberDao.selectUserByUMId(u_m_id);
 		
-		return selectedUserMemberDto;
+		return selectedUserMemberDto.getU_m_no();
 	}
 
 }
