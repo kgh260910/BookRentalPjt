@@ -9,9 +9,7 @@
 
 <jsp:include page="../../include/title.jsp"/>
 
-<link href="<c:url value='/resources/css/admin/book_detail.css' />" rel="stylesheet" type="text/css">  
-
-<jsp:include page="../include/book_detail_js.jsp"/>
+<link href="<c:url value='/resources/css/user/book_detail.css' />" rel="stylesheet" type="text/css">  
 
 </head>
 <body>
@@ -79,19 +77,6 @@
 						</table>
 					</li>
 				</ul>
-			</div>
-			
-			<div class="buttons">
-				
-				<c:url value='/book/admin/modifyBookForm' var='modify_url'>
-					<c:param name="b_no" value='${bookDto.b_no}' />
-				</c:url>
-				<a class="modify_book_button" href="${modify_url}">도서수정</a>
-				
-				<c:url value='/book/admin/deleteBookConfirm' var='delete_url'>
-					<c:param name="b_no" value='${bookDto.b_no}' />
-				</c:url>
-				<a class="delete_book_button" href="#none" onclick="deleteBook(${bookDto.b_no});">도서삭제</a>
 			</div>
 			
 		</div>
