@@ -9,7 +9,7 @@
 
 <jsp:include page="../../include/title.jsp"/>
 
-<link href="<c:url value='/resources/css/admin/search_book.css' />" rel="stylesheet" type="text/css">  
+<link href="<c:url value='/resources/css/user/search_book.css' />" rel="stylesheet" type="text/css">  
 
 </head>
 <body>
@@ -41,7 +41,7 @@
 						<c:forEach var="item" items="${bookDtos}">
 							<tr>
 								<td>
-								<c:url value='/book/admin/bookDetail' var='detail_url'>
+								<c:url value='/book/user/bookDetail' var='detail_url'>
 									<c:param name="b_no" value='${item.b_no}'/>
 								</c:url>
 								<a href="${detail_url}">${item.b_name}</a>

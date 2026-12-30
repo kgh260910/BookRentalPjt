@@ -6,6 +6,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import com.office.library.book.BookDto;
 
@@ -28,6 +29,9 @@ public class BookController {
 	}
 	*/
 	
+	/*
+	 * 도서 검색 확인
+	 */
 	@GetMapping("/searchBookConfirm") 
 	public String searchBookConfirm(BookDto bookDto, Model model) {
 		System.out.println(CLASS_NAME.concat("searchBookConfirm()"));
@@ -38,6 +42,19 @@ public class BookController {
 				bookService.searchBookConfirm(bookDto);
 		
 		model.addAttribute("bookDtos", bookDtos);
+		
+		return nextPage;
+		
+	}
+	
+	/*
+	 * 도서 상세
+	 */
+	@GetMapping("/bookDetail")
+	public String bookDetail(@RequestParam("b_no") int b_no) {
+		System.out.println(CLASS_NAME.concat("bookDetail()"));
+		
+		String nextPage = "user/book/book_detail";
 		
 		return nextPage;
 		
