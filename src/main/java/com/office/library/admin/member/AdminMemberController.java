@@ -120,7 +120,9 @@ public class AdminMemberController {
 		// 리다이렉트 : 서버에서 서버로 이동합니다.
 		String nextPage = "redirect:/admin";
 		
-		session.invalidate();
+//		session.invalidate();
+		// 세션을 통채로 날리지 않고 "signInedAdminMemberID" 값만 제거합니다.
+		session.removeAttribute("signInedAdminMemberID");
 		
 		return nextPage;
 	}
